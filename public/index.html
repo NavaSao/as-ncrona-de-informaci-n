@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Asíncrono PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <header class="glass-header">
+        <h1>TechMarket <span>Asíncrono</span></h1>
+        <p>Demostración de Fetch API con Delay del Servidor Node.js</p>
+    </header>
+
+    <main class="container">
+        
+        <section class="control-panel">
+            <button id="btn-cargar" class="btn-primary">
+                Cargar Inventario Completo
+            </button>
+            
+            <!-- Mini-Reto: Filtros por Categoría -->
+            <div class="filtros hidden" id="panel-filtros">
+                <button class="btn-filtro active" data-cat="todo">Todo</button>
+                <button class="btn-filtro" data-cat="tecnologia">Tecnología 💻</button>
+                <button class="btn-filtro" data-cat="accesorios">Accesorios 🎧</button>
+                <button class="btn-filtro" data-cat="oficina">Oficina 🪑</button>
+            </div>
+        </section>
+
+        <!-- Contenedor del Grid para Productos Asíncronos -->
+        <section id="contenedor-productos" class="productos-grid">
+            <!-- Interfaz Vacía Inicial -->
+            <div id="estado-inicial" class="estado-mensaje">
+                <p>Haz clic en el botón superior para obtener datos de la Base de Datos Node.</p>
+            </div>
+
+            <!-- Mini-Reto: Animador de carga (Oculto inicialmente) -->
+            <div id="loader" class="loader hidden">
+                <div class="spinner"></div>
+                <p>Obteniendo información del servidor...</p>
+            </div>
+            
+        </section>
+    </main>
+
+    <!-- Template para instanciar rápido los productos del Fetch -->
+    <template id="producto-template">
+        <article class="tarjeta-producto glass-card fade-in">
+            <div class="img-wrapper">
+                <img class="img-prod" src="" alt="Producto">
+                <span class="badge-cat"></span>
+            </div>
+            <div class="info-prod">
+                <h3 class="titulo-prod"></h3>
+                <p class="precio-prod"></p>
+                <button class="btn-buy">Ver detalles</button>
+            </div>
+        </article>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
